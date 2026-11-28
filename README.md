@@ -1,6 +1,6 @@
 ﻿# Real-Time 3D Cloth Simulation
 
-![Real-Time 3D Cloth Simulation](docs/thumbnail.png)
+[![Real-Time 3D Cloth Simulation](docs/thumbnail.png)](https://berkyesildurak.com/experiments/cloth-simulation)
 
 Cloth physics on an animated character.
 
