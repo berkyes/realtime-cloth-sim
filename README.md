@@ -6,7 +6,7 @@ Cloth physics on an animated character.
 
 A t-shirt simulated on an animated Mixamo character. It follows the animation, collides with the body and with itself.
 
-**Demo:** [Live demo scenes](https://berkyesildurak.com/experiments)
+**Demo:** [Live demo scenes](https://berkyesildurak.com/experiments/cloth-simulation)
 
 ## Technical notes
 
