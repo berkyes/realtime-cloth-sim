@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" />
+  <title>Cloth Sim</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #1b1e2b; touch-action: none; user-select: none; }
+    canvas { display: block; }
+    #hud { position: fixed; right: 8px; bottom: 8px; color: #fff; font: 11px/1.35 monospace; white-space: pre; text-align: right; text-shadow: 0 1px 2px #000; pointer-events: none; }
+    #ui { position: fixed; right: 6px; top: 6px; display: flex; gap: 4px; z-index: 6; }
+    #ui button { font: 12px sans-serif; padding: 4px 8px; border-radius: 6px; border: 0; background: #ffffffd0; cursor: pointer; }
+    #ui button.on { background: #ffd34d; }
+    #ui select { font: 12px sans-serif; padding: 3px 4px; border-radius: 6px; border: 0; background: #ffffffd0; cursor: pointer; }
+    #ui .ui-q { display: flex; align-items: center; gap: 5px; color: #fff; font: 12px sans-serif; text-shadow: 0 1px 2px #000; white-space: nowrap; }
+    /* narrow screens: the mesh menu gets its own line above the buttons (the "controls" button is on the left) */
+    @media (max-width: 520px) {
+      #ui { flex-wrap: wrap; justify-content: flex-end; width: calc(100vw - 84px); }
+      #animbox { top: 62px !important; }
+      .ms-panel.open:not(.docked) { top: 150px !important; }
+    }
+    /* animation controls: always visible, under the top-right buttons */
+    #animbox { position: fixed; right: 6px; top: 36px; width: 262px; max-width: calc(100vw - 12px); box-sizing: border-box; padding: 7px 9px; border-radius: 8px;
+      background: #12182acc; color: #e8ecf5; font: 12px/1.35 system-ui, sans-serif; backdrop-filter: blur(6px); box-shadow: 0 4px 16px #0006; z-index: 6; }
+    #animbox .ms-row { grid-template-columns: 80px 1fr 34px; }
+    #animbox .ms-row:has(.ms-color) { grid-template-columns: 80px 1fr 52px; }
+    #loading { position: fixed; inset: 0; display: grid; place-items: center; color: #cfd6ea; font: 14px system-ui, sans-serif; }
+    /* method panel */
+    .ms-panel { position: fixed; left: 10px; top: 10px; bottom: 10px; width: 380px; max-width: calc(100vw - 20px); box-sizing: border-box; overflow-y: auto; display: none; flex-direction: column; gap: 8px;
+      padding: 10px; border-radius: 10px; background: #12182acc; color: #e8ecf5; font: 12px/1.35 system-ui, sans-serif;
+      backdrop-filter: blur(6px); box-shadow: 0 6px 24px #0008; z-index: 5; }
+    .ms-panel.docked, .ms-panel.open { display: flex; }
+    .ms-panel.open:not(.docked) { top: 132px; } /* below the animation box */
+    .ms-title { font-weight: 600; font-size: 13px; opacity: .85; }
+    .ms-card { display: flex; flex-direction: column; gap: 8px; padding: 9px; border-radius: 8px; background: #ffffff0d; border: 1px solid #ffffff14; }
+    .ms-card.active { border-color: #ffd34d; background: #ffd34d14; }
+    .ms-left { display: flex; gap: 8px; align-items: flex-start; }
+    .ms-btn { flex: 0 0 auto; width: 132px; text-align: left; padding: 6px 8px; border-radius: 6px; border: 0; background: #ffffffd8; color: #111; font: 600 12px system-ui, sans-serif; cursor: pointer; }
+    .ms-card.active .ms-btn { background: #ffd34d; }
+    .ms-static { background: #ffffff30; color: #e8ecf5; cursor: default; }
+    .ms-desc { opacity: .82; }
+    .ms-sliders { display: grid; gap: 3px; }
+    .ms-row { display: grid; grid-template-columns: 112px 1fr 56px; align-items: center; gap: 6px; }
+    .ms-name { opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ms-row input { width: 100%; accent-color: #ffd34d; }
+    .ms-select { width: 100%; font: 12px system-ui, sans-serif; border-radius: 4px; border: 0; padding: 2px; }
+    .ms-color { width: 100%; height: 20px; padding: 0; border: 0; background: none; cursor: pointer; }
+    .ms-val { text-align: right; font-variant-numeric: tabular-nums; opacity: .9; }
+    .ms-toggle { position: fixed; left: 6px; top: 6px; z-index: 6; display: none; font: 12px sans-serif; padding: 5px 9px; border-radius: 6px; border: 0; background: #ffffffd0; cursor: pointer; }
+  </style>
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <div id="loading">loading…</div>
+  <div id="hud"></div>
+  <div id="ui">
+    <label class="ui-q">tshirt collision detail <select id="quality" title="Cloth quality: how many vertices the simulated shirt has (low = fastest)"></select></label>
+    <button id="follow" class="on" title="Camera follows the character">follow cam</button>
+    <button id="resetCloth" title="Snap the cloth back onto the skinned pose">reset cloth</button>
+  </div>
+  <div id="animbox"></div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
