@@ -199,7 +199,8 @@ const makeProxy = (simMesh) => {
   return proxy;
 };
 const proxies = Object.fromEntries(Object.entries(simMeshes).map(([k, m]) => [k, makeProxy(m)]));
-let level = proxies[params.get('proxy')] ? params.get('proxy') : 'med';
+// (the starting quality: ?proxy=, else 'low' on a phone (the cheapest t-shirt collision detail), else 'med')
+let level = proxies[params.get('proxy')] ? params.get('proxy') : isPhone && proxies.low ? 'low' : 'med';
 let proxy = proxies[level];
 
 // the detailed (render) shirt: its 4 GLB pieces welded back into one mesh; it is never simulated, only rebuilt from
