@@ -21,14 +21,14 @@
     }
     /* animation controls: always visible, under the top-right buttons */
     #animbox { position: fixed; right: 6px; top: 36px; width: 262px; max-width: calc(100vw - 12px); box-sizing: border-box; padding: 7px 9px; border-radius: 8px;
-      background: #12182acc; color: #e8ecf5; font: 12px/1.35 system-ui, sans-serif; backdrop-filter: blur(6px); box-shadow: 0 4px 16px #0006; z-index: 6; }
+      background: #12182ae8; color: #e8ecf5; font: 12px/1.35 system-ui, sans-serif; box-shadow: 0 4px 16px #0006; z-index: 6; }
     #animbox .ms-row { grid-template-columns: 80px 1fr 34px; }
     #animbox .ms-row:has(.ms-color) { grid-template-columns: 80px 1fr 52px; }
     #loading { position: fixed; inset: 0; display: grid; place-items: center; color: #cfd6ea; font: 14px system-ui, sans-serif; }
     /* method panel */
     .ms-panel { position: fixed; left: 10px; top: 10px; bottom: 10px; width: 380px; max-width: calc(100vw - 20px); box-sizing: border-box; overflow-y: auto; display: none; flex-direction: column; gap: 8px;
-      padding: 10px; border-radius: 10px; background: #12182acc; color: #e8ecf5; font: 12px/1.35 system-ui, sans-serif;
-      backdrop-filter: blur(6px); box-shadow: 0 6px 24px #0008; z-index: 5; }
+      padding: 10px; border-radius: 10px; background: #12182ae8; color: #e8ecf5; font: 12px/1.35 system-ui, sans-serif;
+      box-shadow: 0 6px 24px #0008; z-index: 5; }
     .ms-panel.docked, .ms-panel.open { display: flex; }
     .ms-panel.open:not(.docked) { top: 132px; } /* below the animation box */
     .ms-title { font-weight: 600; font-size: 13px; opacity: .85; }

@@ -95,7 +95,11 @@ const A = { fade: 0, speed: 0.75 };
 const SPEED_MAX = 0.75;
 
 // ------------------------------------------------------------------ renderer / scene
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+// a phone: a small touch screen (MSAA is off there)
+const isPhone = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 820;
+// MSAA: off on phones (it costs a phone's GPU much), on elsewhere; ?aa=1 / ?aa=0 forces it
+const MSAA = params.has('aa') ? params.get('aa') !== '0' : !isPhone;
+const renderer = new THREE.WebGLRenderer({ antialias: MSAA, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
